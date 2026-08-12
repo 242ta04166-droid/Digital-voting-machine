@@ -1,0 +1,13 @@
+Sample Output
+Time    A   B   C
+------------------
+20ns    1   0   0
+40ns    2   0   0
+60ns    2   1   0
+80ns    2   1   1
+100ns   2   1   2
+| Candidate | Votes |
+| --------- | ----- |
+| A         | 2     |
+| B         | 1     |
+| C         | 2     |

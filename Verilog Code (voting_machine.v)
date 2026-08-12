@@ -1,0 +1,31 @@
+module voting_machine(
+    input clk,
+    input rst,
+    input vote_A,
+    input vote_B,
+    input vote_C,
+    output reg [7:0] count_A,
+    output reg [7:0] count_B,
+    output reg [7:0] count_C
+);
+
+always @(posedge clk or posedge rst)
+begin
+    if(rst) begin
+        count_A <= 8'd0;
+        count_B <= 8'd0;
+        count_C <= 8'd0;
+    end
+    else begin
+        if(vote_A)
+            count_A <= count_A + 1;
+
+        if(vote_B)
+            count_B <= count_B + 1;
+
+        if(vote_C)
+            count_C <= count_C + 1;
+    end
+end
+
+endmodule

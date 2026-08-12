@@ -1,0 +1,63 @@
+`timescale 1ns/1ps
+
+module voting_machine_tb;
+
+reg clk;
+reg rst;
+reg vote_A;
+reg vote_B;
+reg vote_C;
+
+wire [7:0] count_A;
+wire [7:0] count_B;
+wire [7:0] count_C;
+
+voting_machine uut(
+    .clk(clk),
+    .rst(rst),
+    .vote_A(vote_A),
+    .vote_B(vote_B),
+    .vote_C(vote_C),
+    .count_A(count_A),
+    .count_B(count_B),
+    .count_C(count_C)
+);
+
+always #5 clk = ~clk;
+
+initial begin
+    clk = 0;
+    rst = 1;
+    vote_A = 0;
+    vote_B = 0;
+    vote_C = 0;
+
+    #10 rst = 0;
+
+    // Votes for Candidate A
+    #10 vote_A = 1;
+    #10 vote_A = 0;
+
+    #10 vote_A = 1;
+    #10 vote_A = 0;
+
+    // Vote for Candidate B
+    #10 vote_B = 1;
+    #10 vote_B = 0;
+
+    // Votes for Candidate C
+    #10 vote_C = 1;
+    #10 vote_C = 0;
+
+    #10 vote_C = 1;
+    #10 vote_C = 0;
+
+    #20 $finish;
+end
+
+initial begin
+    $monitor("Time=%0t A=%0d B=%0d C=%0d",
+              $time, count_A, count_B, count_C);
+end
+
+endmodule
